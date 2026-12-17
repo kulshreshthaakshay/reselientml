@@ -71,6 +71,22 @@ pytest -q -s tests/test_supervisor.py::test_two_restarts
 
 Check the baseline's update IDs against replay by global step. In a restored generation step numbers can repeat. Compare generation and step together. The single-worker versus DDP gradient test disables dropout and uses FP32 tolerances because reduction order differs. The same-topology CPU replay test uses exact equality. GPU recovery checks state and continuation, without asserting bitwise reproducibility.
 
+## Kaggle validation on two Tesla T4 GPUs
+
+The following results were reported by the project owner from Kaggle before the BF16 test fix.
+
+| Test | Observed result | Coverage |
+|---|---|---|
+| `test_cuda_overflow_restart` | Passed | FP16 overflow handling and restart |
+| `test_cuda_precision[fp32]` | Passed | FP32 training |
+| `test_cuda_precision[bf16]` | Failed | The test tried to run on unsupported hardware. Configuration validation rejected the request. |
+| `test_cuda[1]` | Passed | Single-GPU FP16 training |
+| `test_cuda[2]` | Passed | Two-rank FP16 NCCL training with crash and NaN recovery |
+
+The original test used PyTorch’s default BF16 probe, which can include emulation. ResilientML requires native support. The [shared check](../src/resilientml/config.py) examines every participating visible CUDA device, from index zero through world size minus one. Each must have compute capability 8.0 or higher. The Tesla T4 has capability 7.5. The single-device precision test checks only index zero because it launches one worker.
+
+An explicit BF16 job on unsupported hardware still fails before launch and lists the incompatible device indices. The BF16 execution test now skips on that hardware. For a repeat run of these five tests on two T4s, the expected outcome is four passes and one skip. This is a prediction pending a Kaggle rerun. Native BF16 execution was not validated on T4.
+
 ## Limits of the evidence
 
 A local CUDA process exercises device placement, AMP and GPU memory accounting. It cannot validate NCCL across devices. Gloo tests expose mismatched collective ordering but cannot establish NCCL performance or behavior. The project assumes trusted local run directories, fixed world size and atomic same-filesystem renames. A process kill is not a physical power-loss test. The application deadline can be exceeded by blocking setup and process cleanup. See [verification history](../IMPLEMENTATION_STATUS.md), [limitations](limitations.md) and [benchmark definitions](benchmarking.md).

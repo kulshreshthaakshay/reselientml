@@ -9,6 +9,7 @@ from test_supervisor import profile
 from test_training import small
 
 from resilientml.checkpointing.manager import decode, verified
+from resilientml.config import devices_without_native_bf16
 from resilientml.data.corpus import corpus
 from resilientml.models.transformer import GPT
 from resilientml.observability.gpu import GPUMonitor
@@ -128,10 +129,10 @@ def test_cuda_overflow_restart(tmp_path, monkeypatch):
 @pytest.mark.gpu
 @pytest.mark.parametrize("precision", ["fp32", "bf16"])
 def test_cuda_precision(tmp_path, monkeypatch, precision):
-    if not torch.cuda.is_available() or (
-        precision == "bf16" and not torch.cuda.is_bf16_supported()
-    ):
-        pytest.skip(f"Requires {precision} GPU support")
+    if not torch.cuda.is_available():
+        pytest.skip("Requires CUDA")
+    if precision == "bf16" and devices_without_native_bf16(1):
+        pytest.skip("CUDA device 0 lacks native BF16 support (requires compute capability >= 8.0)")
     c = profile(tmp_path, monkeypatch, "distributed.device=cuda", f"training.precision={precision}")
     result = TrainingSupervisor(c).run()
     assert result["state"] == "COMPLETED" and result["last_step"] == 8

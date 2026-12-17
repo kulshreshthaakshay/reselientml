@@ -248,10 +248,21 @@ class Config:
             t.precision = "fp16" if cuda else "fp32"
         if not cuda and t.precision != "fp32":
             raise ValueError("CPU profile requires fp32")
-        if t.precision == "bf16" and any(
-            torch.cuda.get_device_capability(i)[0] < 8 for i in range(d.world_size)
-        ):
-            raise ValueError("BF16 requires native GPU support")
+        if t.precision == "bf16":
+            unsupported = devices_without_native_bf16(d.world_size)
+            if unsupported:
+                raise ValueError(
+                    f"BF16 requires native GPU support (compute capability >= 8.0). "
+                    f"Unsupported CUDA device indices: {unsupported}. Use fp16 or fp32."
+                )
+
+
+def devices_without_native_bf16(world_size: int) -> list[int]:
+    """Check the visible CUDA indices assigned to this single-node job after device-count validation."""
+    import torch
+
+    # PyTorch's default BF16 probe can also accept emulation.
+    return [i for i in range(world_size) if torch.cuda.get_device_capability(i)[0] < 8]
 
 
 FAULTS = (

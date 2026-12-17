@@ -40,3 +40,10 @@ See the [review and interview guide](docs/engineering_review.md) for findings, t
 - Ruff lint and format checks, pip dependency check, shell syntax, notebook cell compilation, documentation link checks, structured artifact parsing and wheel build passed. The wheel was compared byte-for-byte with the Python modules. The notebook was not executed on Kaggle. Multiple CUDA devices, optional torch.compile and physical power loss were not tested.
 
 **Phase decision** — Local CPU and single-GPU acceptance criteria passed. No next-phase work has started. Two-GPU NCCL validation requires different hardware.
+
+## BF16 compatibility review • Kaggle dual Tesla T4
+
+- The [owner-reported Kaggle run](docs/engineering_review.md#kaggle-validation-on-two-tesla-t4-gpus) passed FP32, FP16 overflow/restart, single-GPU FP16 and two-GPU NCCL tests. The BF16 test failed because the old test guard accepted emulated support while the validator required native support.
+- The shared check now requires compute capability 8.0 or higher on every participating CUDA device. Unsupported BF16 configurations still fail validation. The execution test skips when native support is unavailable.
+- Local verification with PyTorch 2.14.1+cu130 on one RTX 4050 Laptop GPU (8.9) ran `python -m pytest -q -rs --tb=short`. **48 passed, 0 failed, 1 skipped in 119.05 seconds**. Native BF16 passed locally. Only the two-GPU test skipped. Six capability regressions passed, including mixed-device groups. Ruff lint, formatting and Git whitespace checks passed.
+- A separate simulated 7.5 device with emulation reported as supported produced the expected BF16 test skip. No post-fix Kaggle rerun was performed. Native BF16 execution was not validated on T4.
