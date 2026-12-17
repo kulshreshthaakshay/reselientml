@@ -46,6 +46,8 @@ coverage.xml
 .env
 .env.*
 !.env.example
+/service-data/
+!.env.example
 .envrc
 *.local
 *.local.yaml

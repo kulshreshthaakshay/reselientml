@@ -1,0 +1,7 @@
+# Calibrate max_steps on the deployment host before opening access.
+model: {layers: 2, dim: 128, heads: 4, context: 64}
+training: {batch_size: 16, max_steps: 4000, validate_every: 200, validation_batches: 4}
+distributed: {device: cpu, backend: gloo, world_size: 2, timeout: 60}
+checkpointing: {interval: 100, keep: 3}
+observability: {log_every: 10}
+runtime: {timeout: 600, stop_grace: 15}

@@ -73,9 +73,12 @@ def terminate(proc: subprocess.Popen) -> None:
 class TrainingSupervisor:
     """Hold one runs-directory lease while enforcing bounded job lifetime."""
 
-    def __init__(self, c: Config, resume: str | None = None):
+    def __init__(self, c: Config, resume: str | None = None, *, job_id: str | None = None):
         self.c, self.resume = deepcopy(c), resume
-        self.root = job(resume) if resume else Path("runs") / uuid.uuid4().hex
+        if resume and job_id:
+            raise ValueError("Cannot assign a new ID on resume")
+        uid = uuid.UUID(job_id) if job_id else uuid.uuid4()
+        self.root = job(resume) if resume else Path("runs") / uid.hex
         self.state = "IDLE"
         self.proc = None
         self.failed_at = None

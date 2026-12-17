@@ -1,0 +1,30 @@
+services:
+  backend:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      RML_TOKEN: ${RML_TOKEN:-}
+      RML_ORIGINS: ${RML_ORIGINS:-}
+      RML_CPU_WORKERS: ${RML_CPU_WORKERS:-2}
+      RML_RUNTIME: ${RML_RUNTIME:-600}
+      RML_GRACE: ${RML_GRACE:-15}
+      RML_DISK_MB: ${RML_DISK_MB:-2048}
+      RML_RETAIN: ${RML_RETAIN:-10}
+      RML_REQUESTS: ${RML_REQUESTS:-120}
+      RML_COOLDOWN: ${RML_COOLDOWN:-15}
+      RML_SOCKETS: ${RML_SOCKETS:-8}
+      RML_GPU: "false"
+    volumes:
+      - service-data:/var/lib/resilientml
+    stop_grace_period: 80s
+    shm_size: 512m
+    cpus: 2.0
+    mem_limit: 6g
+    pids_limit: 256
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  service-data:

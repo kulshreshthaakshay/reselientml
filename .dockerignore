@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!LICENSE
+!pyproject.toml
+!configs/
+!configs/quick.yaml
+!configs/cpu_demo.yaml
+!src/
+!src/resilientml/
+!src/resilientml/**/*.py
