@@ -1,0 +1,173 @@
+{
+  "root": "runs/f2b5f79edcbb4c47936874f4a71b2d81",
+  "runtimes": {
+    "baseline": {
+      "n": 1,
+      "mean": 5.157201363999775,
+      "median": 5.157201363999775,
+      "minimum": 5.157201363999775,
+      "maximum": 5.157201363999775,
+      "stdev": null
+    },
+    "checkpoint": {
+      "n": 1,
+      "mean": 5.359706723999807,
+      "median": 5.359706723999807,
+      "minimum": 5.359706723999807,
+      "maximum": 5.359706723999807,
+      "stdev": null
+    },
+    "no_recovery": {
+      "n": 1,
+      "mean": 4.992090939999798,
+      "median": 4.992090939999798,
+      "minimum": 4.992090939999798,
+      "maximum": 4.992090939999798,
+      "stdev": null
+    },
+    "worker_crash": {
+      "n": 1,
+      "mean": 8.658800563000113,
+      "median": 8.658800563000113,
+      "minimum": 8.658800563000113,
+      "maximum": 8.658800563000113,
+      "stdev": null
+    },
+    "nan_loss": {
+      "n": 1,
+      "mean": 9.808699949000129,
+      "median": 9.808699949000129,
+      "minimum": 9.808699949000129,
+      "maximum": 9.808699949000129,
+      "stdev": null
+    },
+    "straggler": {
+      "n": 1,
+      "mean": 5.6819712279998384,
+      "median": 5.6819712279998384,
+      "minimum": 5.6819712279998384,
+      "maximum": 5.6819712279998384,
+      "stdev": null
+    },
+    "checkpoint_corruption": {
+      "n": 1,
+      "mean": 8.500701392999872,
+      "median": 8.500701392999872,
+      "minimum": 8.500701392999872,
+      "maximum": 8.500701392999872,
+      "stdev": null
+    },
+    "checkpoint_interruption": {
+      "n": 1,
+      "mean": 8.338308984999912,
+      "median": 8.338308984999912,
+      "minimum": 8.338308984999912,
+      "maximum": 8.338308984999912,
+      "stdev": null
+    }
+  },
+  "comparisons": [
+    {
+      "trial": 1,
+      "overhead_percent": 3.926652184140716
+    }
+  ],
+  "trials": [
+    {
+      "trial": 1,
+      "scenario": "baseline",
+      "job_id": "f2b5f79edcbb4c47936874f4a71b2d81",
+      "state": "COMPLETED",
+      "seconds": 5.157201363999775,
+      "lost_steps": 0,
+      "recoveries": 0,
+      "checkpoint_seconds": 0,
+      "peak_step_seconds": 0.2175149917602539,
+      "tokens_per_second": 4063.3511083976564
+    },
+    {
+      "trial": 1,
+      "scenario": "checkpoint",
+      "job_id": "6c41c14035b2469a86a8296250721e7f",
+      "state": "COMPLETED",
+      "seconds": 5.359706723999807,
+      "lost_steps": 0,
+      "recoveries": 0,
+      "checkpoint_seconds": 0.21493625699986296,
+      "peak_step_seconds": 0.20618301630020142,
+      "tokens_per_second": 4167.896902946274
+    },
+    {
+      "trial": 1,
+      "scenario": "no_recovery",
+      "job_id": "6f6a6fa72e5149e7a47ae9d594219131",
+      "state": "FAILED",
+      "seconds": 4.992090939999798,
+      "lost_steps": 1,
+      "recoveries": 0,
+      "checkpoint_seconds": 0.0729248570000891,
+      "peak_step_seconds": 0.2498423159122467,
+      "tokens_per_second": 2381.5994099189033
+    },
+    {
+      "trial": 1,
+      "scenario": "worker_crash",
+      "job_id": "53ed1e1a375444ffb7651250f3bbe5cc",
+      "state": "COMPLETED",
+      "seconds": 8.658800563000113,
+      "lost_steps": 1,
+      "recoveries": 1,
+      "checkpoint_seconds": 0.16879567800015138,
+      "peak_step_seconds": 0.20199991762638092,
+      "tokens_per_second": 2690.0497917946045
+    },
+    {
+      "trial": 1,
+      "scenario": "nan_loss",
+      "job_id": "6db7e3444e7748419875cc561b2da7eb",
+      "state": "COMPLETED",
+      "seconds": 9.808699949000129,
+      "lost_steps": 1,
+      "recoveries": 1,
+      "checkpoint_seconds": 0.166796097999395,
+      "peak_step_seconds": 0.27136096358299255,
+      "tokens_per_second": 2357.042843848267
+    },
+    {
+      "trial": 1,
+      "scenario": "straggler",
+      "job_id": "11869db20bb843da97dfeaa3e8786c4f",
+      "state": "COMPLETED",
+      "seconds": 5.6819712279998384,
+      "lost_steps": 0,
+      "recoveries": 0,
+      "checkpoint_seconds": 0.15689864699970713,
+      "peak_step_seconds": 0.26893746852874756,
+      "tokens_per_second": 2104.944846378088
+    },
+    {
+      "trial": 1,
+      "scenario": "checkpoint_corruption",
+      "job_id": "f26c4b7f71ec4a9eb81f7e4f98e7a403",
+      "state": "COMPLETED",
+      "seconds": 8.500701392999872,
+      "lost_steps": 3,
+      "recoveries": 1,
+      "checkpoint_seconds": 0.20107111600009375,
+      "peak_step_seconds": 0.2107069194316864,
+      "tokens_per_second": 3277.6931020161746
+    },
+    {
+      "trial": 1,
+      "scenario": "checkpoint_interruption",
+      "job_id": "5b4aad368fdd49f18e9ac5809dc5eda5",
+      "state": "COMPLETED",
+      "seconds": 8.338308984999912,
+      "lost_steps": 1,
+      "recoveries": 1,
+      "checkpoint_seconds": 0.15504592500019498,
+      "peak_step_seconds": 0.2087380290031433,
+      "tokens_per_second": 2630.1549685494842
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+model: {layers: 1, dim: 32, heads: 2, context: 16}
+training: {batch_size: 4, max_steps: 8, validate_every: 4, validation_batches: 2}
+distributed: {device: cpu, timeout: 20}
+scheduler: {warmup: 2}
+checkpointing: {interval: 2}
+observability: {log_every: 1}
+benchmarking: {trigger_step: 5, warmup: 2, measure: 6, duration: 0.25}
+runtime: {timeout: 120}

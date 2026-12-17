@@ -1,0 +1,9 @@
+# Numerical and latency policies
+
+A nonfinite loss is fatal to its current window immediately. Healthy ranks reduce the invalid flag before backward. After DDP gradient synchronization and unscaling, a nonfinite total gradient norm also blocks the update. The default invalid action restarts the group. Use skip to discard a window or abort to end the job. A configured abort publishes a supervisor flag. No exception handler attempts an extra anomaly collective after a failed transport operation.
+
+During FP16 training the policy treats isolated nonfinite gradients as scale overflows. All ranks back off together and skip. Five consecutive overflows trigger the invalid policy. Discarded updates leave warmup, cosine decay and checkpoint cadence unchanged. Infinite-gradient injection targets one local gradient after backward to test this vote.
+
+The trend detector starts after 20 successful steps and at least 10 history samples. Its window holds up to 50 losses. It excludes high outliers while counting consecutive exceedances of mean plus five population standard deviations (floor 0.000001). Three spikes trigger a report. Other triggers are a pre-clip norm above 100 and an EWMA that fails to improve its low by 0.001 for 100 observations. EWMA alpha is 0.1. A 10-observation cooldown limits repeat alerts. A maximum update time over 10 seconds emits a separate latency warning.
+
+Trend actions include log, monitor, skip, restart and abort. Log and monitor both retain observations and permit the update. Trend severity accepts INFO, WARNING, ERROR or CRITICAL. The default is WARNING with monitor. Nonfinite values cannot be configured to pass through. These thresholds are examples. Distribution shifts, variable batch composition and host load can create false positives. A single gradient norm cannot identify a suspect layer. A low loss plateau can indicate convergence.

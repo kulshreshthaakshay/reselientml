@@ -1,0 +1,4 @@
+model: {layers: 6, dim: 384, heads: 6, context: 256}
+training: {batch_size: 16, max_steps: 2000}
+checkpointing: {interval: 100}
+benchmarking: {trigger_step: 210}

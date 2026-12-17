@@ -1,0 +1,4 @@
+faults:
+  - {type: worker_crash, rank: 1, trigger_step: 120, repeat: false}
+  - {type: nan_loss, rank: 0, trigger_step: 250, repeat: false}
+  - {type: straggler, rank: 1, trigger_step: 400, duration_seconds: 5, repeat: false}
