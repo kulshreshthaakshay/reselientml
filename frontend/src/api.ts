@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { createContext, useContext } from 'react'
+import { restUrl } from './endpoints.ts'
 import { type Job, type Resources, finished } from './model.ts'
 export const Access = createContext({ token: '', edit: () => {} })
 export class ApiError extends Error {
@@ -12,7 +13,7 @@ export class ApiError extends Error {
 }
 
 export async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const response = await fetch('/api/v1' + path, { ...init, redirect: 'error' })
+  const response = await fetch(restUrl(path), { ...init, redirect: 'error' })
   const body = await response.json().catch(() => null)
   if (!response.ok || body === null)
     throw new ApiError(response.status, body?.error?.message ?? 'Training service unavailable')

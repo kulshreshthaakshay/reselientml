@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
+import { jobStreamUrl } from './endpoints.ts'
 import { applyFrame, emptyFeed, snapshot } from './feed.ts'
 import { finished, type Job } from './model.ts'
 
@@ -45,9 +46,7 @@ export function useStream(id: string) {
     function connect() {
       if (stopped) return
       last = Date.now()
-      const url = new URL('/ws/v1/jobs/' + id, location.href)
-      url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:'
-      url.searchParams.set('after', String(feed.cursor))
+      const url = jobStreamUrl(id, feed.cursor)
       const ws = (socket = new WebSocket(url))
       let invalid = false
       ws.onmessage = (ev) => {

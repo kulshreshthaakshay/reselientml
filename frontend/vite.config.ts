@@ -1,8 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+import { normalizeApiUrl } from './src/endpoints.ts'
 
 // Expose only step counts, never the YAML or its local paths, to the browser.
 const yaml = createRequire(import.meta.url)('js-yaml')
@@ -14,8 +15,11 @@ function profileSteps(profile: string) {
 }
 
 const target = process.env.RML_API ?? 'http://127.0.0.1:8000'
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   define: {
+    __API_BASE__: JSON.stringify(
+      normalizeApiUrl(loadEnv(mode, process.cwd(), 'VITE_API_URL').VITE_API_URL),
+    ),
     __PROFILE_STEPS__: JSON.stringify({
       quick: profileSteps('quick'),
       cpu_demo: profileSteps('cpu_demo'),
@@ -32,4 +36,4 @@ export default defineConfig({
     },
   },
   server: { host: '127.0.0.1', proxy: { '/api/v1': { target }, '/ws/v1': { target, ws: true } } },
-})
+}))
